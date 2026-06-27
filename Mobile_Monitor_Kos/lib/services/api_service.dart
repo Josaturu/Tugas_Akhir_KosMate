@@ -1,14 +1,13 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/foundation.dart';
 
 class ApiService {
   // Jika berjalan di Web (Chrome), gunakan localhost. Jika di HP Fisik, gunakan Ngrok.
-  static const String baseUrl = kIsWeb 
-      ? "http://127.0.0.1:8000/api" 
-      : "http://10.226.226.97:8000/api";
+  static const String baseUrl = kIsWeb
+      ? "http://127.0.0.1:8000/api"
+      : "https://overbill-glorified-configure.ngrok-free.dev/api";
 
   static Future<Map<String, String>> _getHeaders() async {
     final prefs = await SharedPreferences.getInstance();

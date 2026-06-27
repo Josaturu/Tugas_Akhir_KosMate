@@ -62,11 +62,11 @@ class TenancyController extends Controller
                 'status_sewa' => 'aktif'
             ]);
 
-            // 3. Otomatis Generate Tagihan Pertama (Total Selama Masa Sewa)
+            // 3. Otomatis Generate Tagihan Pertama (Sesuai tanggal masuk)
             \App\Models\pembayaran::create([
                 'penyewaans_id' => $penyewaan->id,
-                'periode' => date('Y-m-01'), 
-                'jumlah' => $kamar->harga_sewa * $request->lama_sewa, // Harga x Durasi
+                'periode' => $request->tanggal_masuk, 
+                'jumlah' => $kamar->harga_sewa, // Tagihan dibuat per bulan, bukan total durasi
                 'status' => 'menunggu', 
             ]);
 

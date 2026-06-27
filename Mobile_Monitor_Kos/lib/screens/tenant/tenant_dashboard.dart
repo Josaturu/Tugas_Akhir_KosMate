@@ -225,6 +225,7 @@ class _TenantDashboardState extends State<TenantDashboard> with AutomaticKeepAli
     String statusValue = 'Lunas';
     String dueDate = '-';
     Color valueColor = Colors.green;
+    String dueDateTitle = 'Jatuh Tempo';
 
     if (!hasTenancy) {
       statusValue = 'Belum Aktif';
@@ -241,10 +242,30 @@ class _TenantDashboardState extends State<TenantDashboard> with AutomaticKeepAli
         valueColor = Colors.deepOrange;
       } else {
         statusValue = 'Lunas';
-        dueDate = dataTenancy != null && dataTenancy['tanggal_selesai'] != null
-            ? dataTenancy['tanggal_selesai'].toString().substring(0, 10)
-            : '-';
+        statusTitle = 'Tagihan Bulan Ini';
+        dueDateTitle = 'Jatuh Tempo Berikutnya';
         valueColor = Colors.green;
+
+        try {
+          if (payments.isNotEmpty) {
+            DateTime lastPeriode = DateTime.parse(payments.first['periode'].toString());
+            int nextMonth = lastPeriode.month + 1;
+            int nextYear = lastPeriode.year;
+            if (nextMonth > 12) {
+              nextMonth = 1;
+              nextYear++;
+            }
+            String dayString = lastPeriode.day.toString().padLeft(2, '0');
+            String monthString = nextMonth.toString().padLeft(2, '0');
+            dueDate = "$nextYear-$monthString-$dayString";
+          } else {
+            dueDate = dataTenancy != null && dataTenancy['tanggal_selesai'] != null
+                ? dataTenancy['tanggal_selesai'].toString().substring(0, 10)
+                : '-';
+          }
+        } catch (e) {
+          dueDate = '-';
+        }
       }
     }
 
@@ -278,7 +299,7 @@ class _TenantDashboardState extends State<TenantDashboard> with AutomaticKeepAli
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Jatuh Tempo', style: TextStyle(color: Colors.grey, fontSize: 11)),
+                  Text(dueDateTitle, style: const TextStyle(color: Colors.grey, fontSize: 11)),
                   const SizedBox(height: 4),
                   Text(dueDate, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
                 ],

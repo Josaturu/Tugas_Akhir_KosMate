@@ -30,7 +30,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $penyewa = User::create([
-            'name' => 'Budi Penyewa',
+            'name' => 'Budi',
             'email' => 'penyewa@gmail.com',
             'password' => Hash::make('123'),
             'role' => 'penyewa',
